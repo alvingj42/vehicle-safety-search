@@ -1,0 +1,17 @@
+# Downloaded NHTSA datasets
+data/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# macOS system files
+.DS_Store
+
+# IDE settings
+.vscode/
+.idea/
