@@ -7,16 +7,17 @@ from data_loader import load_all_complaints
 from preprocessing import preprocess_complaints
 from search_engine import ComplaintSearchEngine
 
-
+# Test queries to be used to evaluate BM25 and TF-IDF
 QUERIES = [
     "Frame broke",
     "Engine cylinders misfiring",
     "headlights won't turn on"
 ]
 
+# Location where retrieval results will be stored
 QRELS_PATH = "eval/qrels.json"
 
-
+# Convert search results into an organized record with rel=0
 def format_search_results(results, top_k):
     if results is None or results.empty:
         return []
@@ -39,7 +40,7 @@ def format_search_results(results, top_k):
 
     return items
 
-
+# Run queries on both models and write results to QRELS_PATH for manual labeling
 def generate_results(engine, queries, top_k):
     os.makedirs(os.path.dirname(QRELS_PATH), exist_ok=True)
     results = []
@@ -63,7 +64,7 @@ def generate_results(engine, queries, top_k):
     print(f"Saved BM25 and TF-IDF results to {QRELS_PATH}")
     print('Modify results by setting "rel": 1 for relevant complaints, then rerun evaluate.py with --score.')
 
-
+# Load complaint IDs and manually labeled relevance scores for a given algorithm
 def load_data(path, algo):
     with open(path, "r", encoding="utf-8") as f:
         results = json.load(f)
@@ -92,7 +93,7 @@ def load_data(path, algo):
 
     return odinos, manual_labels
 
-
+# compute precision
 def compute_precision(results, qrels, k):
     scores = []
 
@@ -113,6 +114,7 @@ def compute_precision(results, qrels, k):
 
     return np.mean(scores)
 
+# compute NDCG
 def compute_ndcg(results, qrels, k):
     def dcg(relevances):
         dcg_simple = sum(rel / np.log2(i + 2) for i, rel in enumerate(relevances[:k]))
